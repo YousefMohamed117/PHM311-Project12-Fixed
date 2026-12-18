@@ -1,81 +1,44 @@
-# PHM311 Project 12
+# PHM311s Discrete Mathematics - Milestone 2 - Group 12
 
-Discrete Mathematics group project (Group 12). Simple C++17 programs for logic, Boolean expressions, affine cipher, GCD, and related tasks.
+## Project Description
+C++17 project covering propositional logic, digital logic circuit simplification, affine cipher, and GCD, with one advanced feature per task, an integrated menu application, and automated tests. No built-in functions are used for the required logic, cipher inverse, or GCD work.
 
-## Project structure
+## Students and Responsibilities
+| Student | ID | GitHub | Responsibility |
+|---|---|---|---|
+| Yousef Mohamed Bayomi | 2401322 | YousefMohamed117 | Task 2 - Digital Logic Circuit Simplification (src/Task2_12.cpp) |
+| Omar Mohamed Mohey Eldin Abdelrahman | 2200093 | OmarMohey0 | Feature 3 - Brute-force Affine Cipher Breaker |
+| Youssef Ehab Said | 2300650 | youehab25-cmd | Task 4 - GCD |
+| To be filled |  |  | Task 1 - Valid and Invalid Argument |
+| To be filled |  |  | Feature 1 - Counterexample Generator |
+| To be filled |  |  | Feature 2 - Karnaugh Map Solver |
+| To be filled |  |  | Task 3 - Affine Cipher |
+| To be filled |  |  | Feature 4 - Extended Euclidean Algorithm |
+| To be filled |  |  | App - Integrated Menu |
+| To be filled |  |  | Testing and Report |
 
-```
-phm311-fixed/
-  README.md
-  CONTRIBUTIONS.md
-  src/
-    App_12.cpp
-    Tests_12.cpp
-```
+See CONTRIBUTIONS.md for detailed tasks.
 
-Other task files live in `src/` as added by the team (for example Task1, Task2, Task3, Task4 and their feature files, following the naming agreed by the group).
+## Structure
+src/ Task1_12.cpp Feature1_12.cpp Task2_12.cpp Feature2_12.cpp Task3_12.cpp Feature3_12.cpp Task4_12.cpp Feature4_12.cpp App_12.cpp Tests_12.cpp
+tests/ Tests_12.cpp TEST_CASES.md (at least 3 test cases per module)
+docs/ branch notes
 
-- `src/App_12.cpp` — integrated menu application combining the main tasks in one program.
-- `src/Tests_12.cpp` — automated tests. Prints PASS/FAIL per test and a summary, and exits with a nonzero code if any test fails.
-- `CONTRIBUTIONS.md` — who did what. Fill in your row and the detailed tasks section.
+## Branches
+main, task1, feature1, task2-yousef, feature2, task3, feature3, task4, feature4, app, tests. Each student works on a branch, commits clearly, and opens a pull request to main for review and merging.
 
-## Branch plan
-
-- `main` — final, working version only. Merge into `main` only after the code compiles and tests pass.
-- `task1` — Task 1 work.
-- `feature1` — extra feature for Task 1.
-- `task2-yousef` — Task 2 work (Yousef).
-- `feature2` — extra feature for Task 2.
-- `task3` — Task 3 work.
-- `feature3` — extra feature for Task 3.
-- `task4` — Task 4 work.
-- `feature4` — extra feature for Task 4.
-- `app` — integrated menu application (`App_12.cpp`).
-- `tests` — automated tests (`Tests_12.cpp`).
-
-Work on your own branch, push it, then open a pull request into `main`. Do not push unfinished or non-compiling code directly to `main`.
-
-## How to compile and run
-
-You need a C++ compiler such as `g++` (C++17).
-
-### Integrated app
-
-From the project folder:
-
-```bash
+## How to Compile
 g++ -std=c++17 -Wall src/App_12.cpp -o App_12
+Replace App_12 with any file name to compile that task alone, for example:
+g++ -std=c++17 -Wall src/Task2_12.cpp -o Task2_12
+
+## How to Run
 ./App_12
-```
+Menu: 1 Valid/Invalid argument, 2 Boolean equivalence, 3 Affine cipher, 4 GCD, 0 Exit.
+Operators: & AND, | OR, > implication, = biconditional, ~ or ! NOT, parentheses supported.
+On Windows run App_12.exe instead.
 
-Menu options:
-
-1. Valid/Invalid argument check — enter the number of premises, each premise, then the conclusion. Operators: `&` AND, `|` OR, `>` implication, `=` biconditional, `~` or `!` NOT. Parentheses are supported. Example premises `A > B` and `A`, conclusion `B` is valid.
-2. Boolean equivalence/satisfiable — enter two expressions using `A`, `B`, `C` and the same operators. It prints the truth table and says whether they are equivalent, and whether each is a tautology, satisfiable, or a contradiction.
-3. Affine encrypt/decrypt — enter `a` and `b` (with `gcd(a, 26) = 1`), choose encrypt or decrypt, then enter the text.
-4. GCD two methods — enter two numbers. It shows the Euclidean algorithm and the subtraction method.
-0. Exit.
-
-The menu loops until you choose `0`.
-
-On Windows, run `App_12.exe` instead of `./App_12` if that is the file produced.
-
-### Tests
-
-```bash
-g++ -std=c++17 -Wall src/Tests_12.cpp -o Tests_12
+## How to Run Tests
+g++ -std=c++17 -Wall tests/Tests_12.cpp -o Tests_12
 ./Tests_12
-```
-
-Expected result: every test prints `PASS`, then a summary line with `0 failed`. If any test fails, it prints `FAIL` for that test and the program exits with a nonzero code.
-
-The tests cover: the logic evaluator, valid and invalid arguments, Boolean equivalence and satisfiability, affine encrypt/decrypt roundtrip and modular inverse, both GCD methods, the extended Euclid identity, and K-map simplification of minterms 1, 3, 5, 7 to the single literal `C`.
-
-### Individual task files
-
-Compile any single task file the same way, replacing the file and output names:
-
-```bash
-g++ -std=c++17 -Wall src/<FileName>.cpp -o <FileName>
-./<FileName>
-```
+Expected: 24 passed, 0 failed. Test cases per module are listed in tests/TEST_CASES.md.
